@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
@@ -73,7 +73,7 @@ jobs:
       # The browser binary is ~130MB and was re-downloaded on every single run.
       # Keyed on the lockfile, since that is what pins the Playwright version —
       # a key that ignored it would serve a cached browser to a bumped client.
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -84,7 +84,7 @@ jobs:
       - run: npm run test:e2e
       # A red e2e run is worth nothing if you can't see WHAT the page looked
       # like: the config already keeps a trace and a screenshot on failure.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: failure()
         with:
           name: playwright-report

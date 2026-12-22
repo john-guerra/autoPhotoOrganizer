@@ -23,6 +23,12 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # prettier-plugin-svelte 4.2 reformats 37 files AND puts whitespace inside
+    # inline elements (<span>, <button>), which changes what renders. Held at
+    # 4.1.x (package.json uses ~4.1.1) until that is reviewed by eye (#338).
+    ignore:
+      - dependency-name: "prettier-plugin-svelte"
+        versions: [">=4.2.0"]
     groups:
       dev-dependencies:
         dependency-type: "development"

@@ -6,6 +6,14 @@ minor (second) number is bumped only when a new package is generated, and the
 `-alpha` suffix stays until a stable release is cut. Entries are short and
 user-facing — what you can now do, not how it's built.
 
+## 2.21.8
+
+- **Every dependency is current again, and the security check that had been
+  blocking all dependency updates since October passes.** Four months of
+  advisories had piled up in the libraries the app ships with (image decoding,
+  the web server, the ML runtime), so no update could merge. All of them are
+  now on their latest release, including Electron 45 (#338).
+
 ## 2.21.7
 
 **First packaged build since 2.20.1** — everything below down to 2.20.2 ships
