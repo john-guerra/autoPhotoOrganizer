@@ -249,10 +249,13 @@
               <span
                 class="section-label-text"
                 use:tailClip={headerParts(header, tokenStats, libraryRoots)}
-                >{#each headerParts(header, tokenStats, libraryRoots) as part}<span
-                    class="part-{part.kind}">{part.text}</span
-                  >{/each}</span
               >
+                {#each headerParts(header, tokenStats, libraryRoots) as part}<span
+                    class="part-{part.kind}"
+                  >
+                    {part.text}
+                  </span>{/each}
+              </span>
             </button>
           {/if}
           <!-- A virtual ancestor has no `folders` row, so no query can

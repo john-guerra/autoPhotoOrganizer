@@ -82,8 +82,9 @@
         class="sel-btn confirm"
         onclick={() => onbulkconfirm?.()}
         title={`${combo("A", { shift: pendingBulk === "deselect" })} again also confirms`}
-        >{pendingBulk === "select" ? "Select all" : "Remove all"}</button
       >
+        {pendingBulk === "select" ? "Select all" : "Remove all"}
+      </button>
     {/snippet}
   </Modal>
 {/if}
@@ -106,8 +107,9 @@
         class="sel-btn confirm"
         onclick={() => ongroupconfirm?.()}
         title="Select every photo in this folder and the folders under it"
-        >Select all</button
       >
+        Select all
+      </button>
     {/snippet}
   </Modal>
 {/if}
@@ -121,29 +123,34 @@
       <button
         class="sel-btn"
         onclick={() => onclear?.()}
-        title="Clear selection">Clear</button
+        title="Clear selection"
       >
+        Clear
+      </button>
       <button
         class="sel-btn"
         onclick={() => onkeeponly?.()}
         title="Focus the whole app on just these photos (keep only)"
-        >Keep only</button
       >
+        Keep only
+      </button>
       <button
         class="sel-btn"
         disabled={rereading}
         onclick={() => onreread?.()}
         title="Read these photos' EXIF again from disk — dates, camera, lens, dimensions (use after editing the files elsewhere)"
-        >{rereading ? "Re-reading…" : "Re-read metadata"}</button
       >
+        {rereading ? "Re-reading…" : "Re-read metadata"}
+      </button>
     {/if}
     {#if lastClearedSelection}
       <button
         class="sel-btn undo"
         onclick={() => onundoclear?.()}
         title="Put the selection back exactly as it was before the last bulk change (Clear, ⌘A, ⌘⇧A)"
-        >Undo</button
       >
+        Undo
+      </button>
     {/if}
     {#if selectedCount > 0}
       <div
@@ -154,16 +161,20 @@
         <button
           class="sel-btn export"
           onclick={() => (exportOpen = !exportOpen)}
-          title="Copy the selected photos into a new folder">Export…</button
+          title="Copy the selected photos into a new folder"
         >
+          Export…
+        </button>
         {#if exportOpen}
           <div class="export-panel" use:clampToViewport>
             <button
               class="export-close"
               title="Close"
               aria-label="Close export"
-              onclick={() => (exportOpen = false)}>✕</button
+              onclick={() => (exportOpen = false)}
             >
+              ✕
+            </button>
             <label class="export-field">
               <span>Destination folder</span>
               <div class="export-row">

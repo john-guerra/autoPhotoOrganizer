@@ -77,9 +77,9 @@
       bind:value={burstGapMs}
       disabled={!burstEnabled}
     />
-    <span class="burst-value" class:off={!burstEnabled}
-      >{(burstGapMs / 1000).toFixed(1)}s</span
-    >
+    <span class="burst-value" class:off={!burstEnabled}>
+      {(burstGapMs / 1000).toFixed(1)}s
+    </span>
   </label>
 
   <!-- Stacks the SELECTION by time gaps, which manual stacking cannot do: that

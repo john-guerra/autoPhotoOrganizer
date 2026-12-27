@@ -564,9 +564,9 @@ Replace the existing marker markup:
 
 ```svelte
 {#if inExpandedStack}
-  <span class="stack-marker" title="Part of a burst — press Escape to collapse"
-    >⚏</span
-  >
+  <span class="stack-marker" title="Part of a burst — press Escape to collapse">
+    ⚏
+  </span>
 {/if}
 ```
 
@@ -580,8 +580,9 @@ with:
     title={isCurrentCover
       ? "Current cover for this stack — press C to unset, Escape to collapse"
       : "Part of a burst — press C to make this the cover, Escape to collapse"}
-    >⚏</span
   >
+    ⚏
+  </span>
 {/if}
 ```
 

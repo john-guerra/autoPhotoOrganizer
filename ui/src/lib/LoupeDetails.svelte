@@ -127,8 +127,9 @@
               {#if d.drives}<span
                   class="tag"
                   title="This is the date the feed is currently sorting and grouping by"
-                  >sorting by this</span
-                >{/if}
+                >
+                  sorting by this
+                </span>{/if}
             </dt>
             <dd
               class:drives={d.drives}

@@ -999,8 +999,10 @@ git commit -m "feat: pass active filter to feed/boundary/tree fetch helpers"
             <button
               class="seg"
               class:on={(filter.minRating ?? 0) === r}
-              on:click={() => setRating(r)}>{r === 0 ? "Any" : `≥${r}`}</button
+              on:click={() => setRating(r)}
             >
+              {r === 0 ? "Any" : `≥${r}`}
+            </button>
           {/each}
         </div>
       </div>
@@ -1019,9 +1021,9 @@ git commit -m "feat: pass active filter to feed/boundary/tree fetch helpers"
         </div>
       </div>
       <div class="row end">
-        <button class="clear" on:click={clearAll} disabled={!active}
-          >Clear</button
-        >
+        <button class="clear" on:click={clearAll} disabled={!active}>
+          Clear
+        </button>
       </div>
     </div>
   {/if}

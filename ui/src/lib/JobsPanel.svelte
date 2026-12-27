@@ -344,14 +344,18 @@
             title={finished.length
               ? "Clear every finished job (running jobs keep going)"
               : "Nothing finished to clear"}
-            onclick={handleDismissAll}>Dismiss all</button
+            onclick={handleDismissAll}
           >
+            Dismiss all
+          </button>
           <button
             class="job-dismiss"
             title="Close"
             aria-label="Close"
-            onclick={() => (open = false)}>×</button
+            onclick={() => (open = false)}
           >
+            ×
+          </button>
         </header>
 
         {#if sweepError}
@@ -389,14 +393,14 @@
                   <progress class="job-progress"></progress>
                 {/if}
                 <span class="job-phase">
-                  {#if job.total}<strong class="job-count"
-                      >{(job.done ?? 0).toLocaleString()} / {job.total.toLocaleString()}</strong
-                    >{/if}
+                  {#if job.total}<strong class="job-count">
+                      {(job.done ?? 0).toLocaleString()} / {job.total.toLocaleString()}
+                    </strong>{/if}
                   {job.phase}
                 </span>
-                <button class="job-btn" onclick={() => handleCancel(job)}
-                  >Cancel</button
-                >
+                <button class="job-btn" onclick={() => handleCancel(job)}>
+                  Cancel
+                </button>
               {:else if job.status === "paused"}
                 <!-- PAUSED: waiting, not broken (#260). Before this it fell to
                      the {:else} below and rendered a red ✗ with `job.error`,
@@ -419,41 +423,45 @@
                 <span class="job-summary">{job.pauseReason || "Paused"}</span>
                 <!-- Cancel, because a paused job is the one you are most likely
                      to want rid of, and contract 2 requires it to work. -->
-                <button class="job-btn" onclick={() => handleCancel(job)}
-                  >Cancel</button
-                >
+                <button class="job-btn" onclick={() => handleCancel(job)}>
+                  Cancel
+                </button>
               {:else if job.status === "done"}
                 <span class="job-icon ok" aria-hidden="true">✓</span>
                 <span class="job-summary">{summarize(job)}</span>
                 {#if canUndo(job)}
-                  <button class="job-btn" onclick={() => handleUndo(job)}
-                    >Undo</button
-                  >
+                  <button class="job-btn" onclick={() => handleUndo(job)}>
+                    Undo
+                  </button>
                 {/if}
                 <button
                   class="job-dismiss"
                   title="Dismiss"
-                  onclick={() => handleDismiss(job)}>×</button
+                  onclick={() => handleDismiss(job)}
                 >
+                  ×
+                </button>
               {:else}
                 <span class="job-icon err" aria-hidden="true">✗</span>
                 <span class="job-summary">{job.error}</span>
                 {#if canUndo(job)}
-                  <button class="job-btn" onclick={() => handleUndo(job)}
-                    >Undo</button
-                  >
+                  <button class="job-btn" onclick={() => handleUndo(job)}>
+                    Undo
+                  </button>
                 {/if}
                 <button
                   class="job-dismiss"
                   title="Dismiss"
-                  onclick={() => handleDismiss(job)}>×</button
+                  onclick={() => handleDismiss(job)}
                 >
+                  ×
+                </button>
               {/if}
 
               {#if undoErrors[job.id]}
-                <span class="job-summary err" role="alert"
-                  >{undoErrors[job.id]}</span
-                >
+                <span class="job-summary err" role="alert">
+                  {undoErrors[job.id]}
+                </span>
               {/if}
             </div>
           {/each}
@@ -470,8 +478,10 @@
       <span
         class="pill-icon"
         class:spin={pill.kind === "busy"}
-        aria-hidden="true">{pill.icon}</span
+        aria-hidden="true"
       >
+        {pill.icon}
+      </span>
       <span class="pill-text">{pill.text}</span>
       {#if running.length}
         {#if totalWork}

@@ -3468,6 +3468,14 @@ describe("GET /api/group/sample", () => {
 });
 
 describe("jobs endpoints", () => {
+  // A scan in an earlier test kicks a fire-and-forget hash job. One still
+  // running when the file-level afterEach fires is skipped by it, and then
+  // PAUSES (its folder is gone) and stays listed. Let it settle first (#383).
+  beforeAll(async () => {
+    await waitNoRunningJobOfType("hash");
+    for (const j of registry.list()) registry.dismiss(j.id);
+  });
+
   it("GET /api/jobs returns {jobs: []} initially", async () => {
     const res = await fetch(`${srv.base}/api/jobs`);
     expect(res.status).toBe(200);

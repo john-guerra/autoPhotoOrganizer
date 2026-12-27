@@ -44,9 +44,9 @@
     >
       <span>{libraryTotal.toLocaleString()} <em>library</em></span>
       <span>{showingCount.toLocaleString()} <em>showing</em></span>
-      <span class:has-sel={selectedCount > 0}
-        >{selectedCount.toLocaleString()} <em>selected</em></span
-      >
+      <span class:has-sel={selectedCount > 0}>
+        {selectedCount.toLocaleString()} <em>selected</em>
+      </span>
     </div>
     <!-- The scope ("keep only" / folder) chip belongs beside the SHOWING count,
          not up in the toolbar: it is the reason that number is smaller than the
@@ -68,8 +68,10 @@
         class="status"
         class:err={!!error}
         title={error || status}
-        aria-hidden="true">{error || status}</span
+        aria-hidden="true"
       >
+        {error || status}
+      </span>
     {/if}
     <!-- A calm, informational nudge (e.g. the missing-files review prompt): its
          own neutral/blue style so it reads as a heads-up, not a failure. Same

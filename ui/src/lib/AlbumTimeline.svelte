@@ -300,12 +300,12 @@
               fill={albumColor(i)}
               rx="1.5"
             >
-              <title
-                >{names[i] || `Album ${i + 1}`} — {album.ids.length} photo{album
+              <title>
+                {names[i] || `Album ${i + 1}`} — {album.ids.length} photo{album
                   .ids.length === 1
                   ? ""
-                  : "s"}</title
-              >
+                  : "s"}
+              </title>
             </rect>
           {/if}
         {/each}
@@ -347,8 +347,10 @@
       <button
         class="tl-reset"
         onclick={resetZoom}
-        title="Double-click the chart">⤢ Reset zoom</button
+        title="Double-click the chart"
       >
+        ⤢ Reset zoom
+      </button>
     {/if}
   {/if}
 </div>

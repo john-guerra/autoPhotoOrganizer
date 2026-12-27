@@ -23,8 +23,10 @@
       onclick={() => toggle(o)}
       title={LABELS[o]}
       aria-label={LABELS[o]}
-      aria-pressed={on.has(o)}><span class="glyph"></span></button
+      aria-pressed={on.has(o)}
     >
+      <span class="glyph"></span>
+    </button>
   {/each}
 </div>
 

@@ -464,9 +464,9 @@ _(No vitest — component behavior is verified live in Task 14. Correctness here
     <header class="modal-header">
       <h2>{title}</h2>
       {#if dismissible}
-        <button class="modal-close" title="Close (Esc)" on:click={requestClose}
-          >✕</button
-        >
+        <button class="modal-close" title="Close (Esc)" on:click={requestClose}>
+          ✕
+        </button>
       {/if}
     </header>
     <div class="modal-body">
@@ -721,9 +721,9 @@ git commit -m "refactor(albums): share duration helpers from albums.js"
   <section class="field">
     <label class="lbl">Split gap</label>
     <div class="gap-row">
-      <button class:active={gapMode === "fixed"} on:click={useFixed}
-        >Fixed</button
-      >
+      <button class:active={gapMode === "fixed"} on:click={useFixed}>
+        Fixed
+      </button>
       <input
         class="gap-input"
         bind:value={gapInput}
@@ -735,8 +735,10 @@ git commit -m "refactor(albums): share duration helpers from albums.js"
       <button
         class:active={gapMode === "auto"}
         on:click={useAuto}
-        title="mean + k·stddev of gaps">Auto</button
+        title="mean + k·stddev of gaps"
       >
+        Auto
+      </button>
     </div>
     <p class="hint">
       {gapMode === "auto"
@@ -755,9 +757,9 @@ git commit -m "refactor(albums): share duration helpers from albums.js"
     />
     <div class="tokens">
       {#each TOKENS as [tok, ex]}
-        <button class="token" title={ex} on:click={() => insertToken(tok)}
-          >{tok}</button
-        >
+        <button class="token" title={ex} on:click={() => insertToken(tok)}>
+          {tok}
+        </button>
       {/each}
     </div>
     <p class="preview">
@@ -937,8 +939,10 @@ Keep the existing type-exact editor, but have it set `fixedGapMs` + `gapMode="fi
   class="mat-btn"
   class:active={gapMode === "auto"}
   on:click={() => (gapMode = "auto")}
-  title="Pick the split gap automatically (mean + k·stddev)">Auto</button
+  title="Pick the split gap automatically (mean + k·stddev)"
 >
+  Auto
+</button>
 ```
 
 And the slider, when moved, sets `gapMode="fixed"` and maps its value to `fixedGapMs` (reuse the existing slider but bind it to a fixed-ms scale; simplest: keep `k` slider for auto and add a separate fixed-gap slider shown when `gapMode==="fixed"`). Minimal approach: keep one slider that edits `fixedGapMs` on a log scale from 30s→2d and a separate `Auto` toggle button; `onSlider` sets `gapMode="fixed"`.
@@ -971,8 +975,10 @@ Add to the bar:
 <button
   class="mat-btn"
   on:click={() => (setupOpen = true)}
-  title="Naming & gap options">⚙ Options</button
+  title="Naming & gap options"
 >
+  ⚙ Options
+</button>
 ```
 
 Add near the top of the component:

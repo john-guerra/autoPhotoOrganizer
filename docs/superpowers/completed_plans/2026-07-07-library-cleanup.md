@@ -1052,8 +1052,9 @@ git commit -m "feat: add client API helpers for folder removal and cache managem
             {#each breakdown.folders as f (f.id)}
               <li>
                 <span class="folder-path" title={f.path}>{f.path}</span>
-                <span>{formatBytes(f.cachedBytes)} ({f.cachedFiles} files)</span
-                >
+                <span>
+                  {formatBytes(f.cachedBytes)} ({f.cachedFiles} files)
+                </span>
               </li>
             {/each}
           </ul>

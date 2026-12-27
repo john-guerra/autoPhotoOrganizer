@@ -324,8 +324,10 @@
             e.preventDefault();
             retry();
           }
-        }}>⟳ Retry</span
+        }}
       >
+        ⟳ Retry
+      </span>
     {/if}
     <!-- Bottom scrim: a soft dark gradient anchored to the bottom edge, so the
          rating stars / duration / size pill stay legible over any photo. Shown
@@ -366,9 +368,9 @@
     {#if showSize && item.size != null}
       <!-- Size pill: bottom-right (as requested when sorting by size); shifts
            up above the ×N stack badge on a cover so they don't overlap. -->
-      <span class="size-badge" class:with-stack={stackCount}
-        >{formatSize(item.size)}</span
-      >
+      <span class="size-badge" class:with-stack={stackCount}>
+        {formatSize(item.size)}
+      </span>
     {/if}
     {#if inExpandedStack}
       <BurstOverlay

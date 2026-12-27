@@ -137,12 +137,12 @@
         <input type="checkbox" bind:checked={adaptivePageSize} />
         <span>
           Adaptive load-ahead
-          <small
-            >Fetch a full screen-plus of photos per load (instead of a fixed 60)
+          <small>
+            Fetch a full screen-plus of photos per load (instead of a fixed 60)
             and keep a scroll reserve below the loaded rows, so a fast fling at
             small thumbnails doesn't outrun the loader or stop dead at a false
-            "end of page." The fix for "I reach the end before it loads more."</small
-          >
+            "end of page." The fix for "I reach the end before it loads more."
+          </small>
         </span>
       </label>
     </section>
@@ -156,12 +156,12 @@
           <option value="tree">Tree — one label per branch</option>
         </select>
       </label>
-      <small
-        >How folder grouping labels the rail. Uniform spaces leaf-folder names
+      <small>
+        How folder grouping labels the rail. Uniform spaces leaf-folder names
         evenly down the rail; Tree collapses sibling folders and labels each
         library-tree branch (like the sidebar). Only affects folder grouping —
-        year/month landmarks are the same either way.</small
-      >
+        year/month landmarks are the same either way.
+      </small>
       <label class="preset">
         <span>Position axis</span>
         <select bind:value={scrubberAxis}>
@@ -169,12 +169,12 @@
           <option value="value">By sort value (date &amp; numeric)</option>
         </select>
       </label>
-      <small
-        >Count keeps the thumb tracking your scroll; a busy month takes more
+      <small>
+        Count keeps the thumb tracking your scroll; a busy month takes more
         rail. Value spaces landmarks by the sort value (like the top timeline)
         and shows a date "scent" — it falls back to count for folder/categorical
-        grouping.</small
-      >
+        grouping.
+      </small>
     </section>
 
     <section>
@@ -203,15 +203,15 @@
             <label class="range">
               <span class="range-head">
                 {k.label}
-                <b
-                  >{sliderVal(
+                <b>
+                  {sliderVal(
                     k
                   )}{#if k.key === "inFlightCap" && shown.inFlightCap === Infinity}<span
                       class="inf"
                     >
-                      (∞)</span
-                    >{/if}</b
-                >
+                      (∞)
+                    </span>{/if}
+                </b>
               </span>
               <input
                 type="range"
@@ -237,9 +237,9 @@
       <p class="diag-lead">
         AutoGallery keeps a log of what it and the server were doing — requests,
         conversions, jobs, and any moment the app stopped responding. It never
-        leaves your machine, but it does record <strong
-          >the folders and files you browsed and anything you searched for</strong
-        >, so read it before attaching it to a public bug report.
+        leaves your machine, but it does record <strong>
+          the folders and files you browsed and anything you searched for
+        </strong>, so read it before attaching it to a public bug report.
       </p>
       <div class="diag-row">
         <button type="button" onclick={revealLog} data-testid="diag-copy">
@@ -256,10 +256,10 @@
   </div>
 
   {#snippet footer()}
-    <span
-      >Changes apply live to the grid you're scrolling. Press <kbd>,</kbd> anytime
-      to reopen.</span
-    >
+    <span>
+      Changes apply live to the grid you're scrolling. Press <kbd>,</kbd> anytime
+      to reopen.
+    </span>
   {/snippet}
 </Modal>
 

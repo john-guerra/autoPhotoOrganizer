@@ -56,12 +56,14 @@
       class="stack-marker interactive"
       class:is-cover={isCover}
       title={markerTitle}
-      onclick={onMarkerClick}>⚏</button
+      onclick={onMarkerClick}
     >
+      ⚏
+    </button>
   {:else}
-    <span class="stack-marker" class:is-cover={isCover} title={markerTitle}
-      >⚏</span
-    >
+    <span class="stack-marker" class:is-cover={isCover} title={markerTitle}>
+      ⚏
+    </span>
   {/if}
 {/if}
 

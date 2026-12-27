@@ -385,8 +385,10 @@
     class="loupe-close"
     title="Close (Esc)"
     aria-label="Close"
-    onclick={() => onclose?.()}>✕</button
+    onclick={() => onclose?.()}
   >
+    ✕
+  </button>
   {#if item}
     <button
       class="loupe-select"

@@ -74,9 +74,9 @@
     <header class="modal-header">
       <h2>{title}</h2>
       {#if dismissible}
-        <button class="modal-close" title="Close (Esc)" onclick={requestClose}
-          >✕</button
-        >
+        <button class="modal-close" title="Close (Esc)" onclick={requestClose}>
+          ✕
+        </button>
       {/if}
     </header>
     <div class="modal-body">

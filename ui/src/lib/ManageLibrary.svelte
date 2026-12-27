@@ -255,9 +255,9 @@
   <section class="danger">
     <h3>Danger zone</h3>
     <p class="danger-warn">
-      Resetting wipes the entire index — <strong
-        >every rating and cover choice</strong
-      >
+      Resetting wipes the entire index — <strong>
+        every rating and cover choice
+      </strong>
       and the thumbnail cache. Your photos on disk are never touched, but the ratings
       live only here and cannot be recovered. Type
       <code>{RESET_WORD}</code> to confirm.

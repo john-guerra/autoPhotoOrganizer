@@ -420,9 +420,9 @@
         </button>
       {/if}
     </div>
-    <span class="albums-count"
-      >{albums.length} albums · {photos.length} photos</span
-    >
+    <span class="albums-count">
+      {albums.length} albums · {photos.length} photos
+    </span>
     <label
       class="maxphotos"
       title="Max photos to analyze. Albums render as fisheye snapshot strips, so this stays cheap regardless of size (server caps at 200,000)."
@@ -557,11 +557,11 @@
           title="Album folder name (edit before materializing)"
           aria-label="Album folder name"
         />
-        <span class="album-meta"
-          >{album.ids.length} photo{album.ids.length === 1 ? "" : "s"} · {albumRange(
+        <span class="album-meta">
+          {album.ids.length} photo{album.ids.length === 1 ? "" : "s"} · {albumRange(
             album
-          )}</span
-        >
+          )}
+        </span>
       </div>
       <div class="album-snapshot">
         <SnapshotStrip

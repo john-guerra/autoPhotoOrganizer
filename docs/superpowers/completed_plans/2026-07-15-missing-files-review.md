@@ -1361,9 +1361,9 @@ Create `ui/src/lib/MissingReview.svelte`:
               <span class="mr-coverage mr-{row.classification.kind}">
                 {coverageLabel(row.classification)}
               </span>
-              {#if row.rating > 0}<span class="mr-stars"
-                  >{"★".repeat(row.rating)}</span
-                >{/if}
+              {#if row.rating > 0}<span class="mr-stars">
+                  {"★".repeat(row.rating)}
+                </span>{/if}
             </div>
           </div>
           <div class="mr-rowactions">
@@ -1383,13 +1383,13 @@ Create `ui/src/lib/MissingReview.svelte`:
               >
                 Relocate
               </button>
-              <button onclick={() => (relocatingId = null)} disabled={busy}
-                >Cancel</button
-              >
+              <button onclick={() => (relocatingId = null)} disabled={busy}>
+                Cancel
+              </button>
             {:else}
-              <button onclick={() => startRelocate(row)} disabled={busy}
-                >Relocate…</button
-              >
+              <button onclick={() => startRelocate(row)} disabled={busy}>
+                Relocate…
+              </button>
             {/if}
           </div>
         </li>

@@ -31,8 +31,10 @@
         onmouseenter={() => (hover = k)}
         onclick={() => click(k)}
         aria-label={`filter: ${k} star${k > 1 ? "s" : ""} or more`}
-        aria-pressed={min >= k}>★</button
+        aria-pressed={min >= k}
       >
+        ★
+      </button>
     {/each}
   </div>
 </div>

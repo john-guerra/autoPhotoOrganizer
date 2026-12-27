@@ -673,8 +673,10 @@
         <a
           href={activeModel.modelCardUrl}
           target="_blank"
-          rel="noreferrer noopener">Model card</a
+          rel="noreferrer noopener"
         >
+          Model card
+        </a>
       {/if}
     </p>
     <label class="toggle">
@@ -698,9 +700,9 @@
         onchange={changeModel}
       >
         {#each settings.models as m (m.id)}
-          <option value={m.id}
-            >{m.label} — {m.dim} dims, ~{m.approxDownloadMB} MB</option
-          >
+          <option value={m.id}>
+            {m.label} — {m.dim} dims, ~{m.approxDownloadMB} MB
+          </option>
         {/each}
       </select>
     </label>
@@ -725,9 +727,9 @@
       />
       <!-- The DRAFT, so the label tracks the thumb while it is being dragged
            and reverts with it when a save is refused. -->
-      <span class="field-value"
-        >{threadsDraft} of {settings.maxThreads} cores</span
-      >
+      <span class="field-value">
+        {threadsDraft} of {settings.maxThreads} cores
+      </span>
     </label>
     <p class="hint">
       Fewer cores keeps scrolling and thumbnails responsive while embedding runs
@@ -858,9 +860,9 @@
           {stopping ? "Stopping…" : "Stop"}
         </button>
       {/if}
-      <button disabled={busy} onclick={refreshStatsAnnounced}
-        >Refresh counts</button
-      >
+      <button disabled={busy} onclick={refreshStatsAnnounced}>
+        Refresh counts
+      </button>
     </div>
 
     {#if runningJob}
@@ -932,11 +934,9 @@
         disabled={busy}
         onchange={changeRefine}
       />
-      <span class="field-value"
-        >{Number(refineDraft) === 0
-          ? "off"
-          : Number(refineDraft).toFixed(2)}</span
-      >
+      <span class="field-value">
+        {Number(refineDraft) === 0 ? "off" : Number(refineDraft).toFixed(2)}
+      </span>
     </label>
     <p class="hint">
       Photos taken seconds apart are stacked together by timing alone — but on a
@@ -966,9 +966,9 @@
       <li>
         <strong>{(stats.nearDupes?.groups ?? 0).toLocaleString()}</strong>
         groups found
-        <span class="of"
-          >— covering {(stats.nearDupes?.photos ?? 0).toLocaleString()} photos</span
-        >
+        <span class="of">
+          — covering {(stats.nearDupes?.photos ?? 0).toLocaleString()} photos
+        </span>
       </li>
     </ul>
 
@@ -1002,14 +1002,12 @@
       <ul class="storage-list">
         {#each stats.storage as row (row.model)}
           <li data-testid="ml-storage-row">
-            <span class="storage-name" title={row.model}
-              >{labelFor(row.model)}</span
-            >
-            <span class="storage-size"
-              >{row.rows.toLocaleString()} stored · {formatBytes(
-                row.bytes
-              )}</span
-            >
+            <span class="storage-name" title={row.model}>
+              {labelFor(row.model)}
+            </span>
+            <span class="storage-size">
+              {row.rows.toLocaleString()} stored · {formatBytes(row.bytes)}
+            </span>
             <!-- Disabled while a sweep runs: purging deletes the very rows
                  the sweep is working through, which trips runSweep's stall
                  guard and kills it with a message that reads like an
@@ -1022,8 +1020,10 @@
               title={runningJob
                 ? "Stop the running sweep first — purging while it runs would interrupt it."
                 : `Delete the stored vectors for ${labelFor(row.model)}.`}
-              onclick={() => purge(row)}>Purge</button
+              onclick={() => purge(row)}
             >
+              Purge
+            </button>
           </li>
         {/each}
       </ul>

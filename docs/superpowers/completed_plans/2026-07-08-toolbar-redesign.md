@@ -142,8 +142,10 @@ export function toggleOrientation(spec, o) {
         on:mouseenter={() => (hover = k)}
         on:click={() => click(k)}
         aria-label={`filter: ${k} star${k > 1 ? "s" : ""} or more`}
-        aria-pressed={min >= k}>★</button
+        aria-pressed={min >= k}
       >
+        ★
+      </button>
     {/each}
   </div>
 </div>
@@ -225,8 +227,10 @@ export function toggleOrientation(spec, o) {
       on:click={() => toggle(o)}
       title={LABELS[o]}
       aria-label={LABELS[o]}
-      aria-pressed={on.has(o)}><span class="glyph"></span></button
+      aria-pressed={on.has(o)}
     >
+      <span class="glyph"></span>
+    </button>
   {/each}
 </div>
 
@@ -328,8 +332,10 @@ Replace the flat topbar children with this structure (keeping existing handlers/
       <button
         class="library-toggle"
         on:click={() => (libraryOpen = !libraryOpen)}
-        title="Recently scanned folders">Library ▾</button
+        title="Recently scanned folders"
       >
+        Library ▾
+      </button>
       {#if libraryOpen}
         <ul class="library-panel">
           <!-- KEEP the existing library-panel <li> contents verbatim -->
@@ -341,8 +347,10 @@ Replace the flat topbar children with this structure (keeping existing handlers/
         class="add-toggle"
         on:click={() => (addFolderOpen = !addFolderOpen)}
         title="Add / scan a folder"
-        aria-label="Add folder">＋</button
+        aria-label="Add folder"
       >
+        ＋
+      </button>
       {#if addFolderOpen}
         <div class="add-panel">
           <input
@@ -354,15 +362,17 @@ Replace the flat topbar children with this structure (keeping existing handlers/
             spellcheck="false"
           />
           <div class="add-actions">
-            <button class="scan" on:click={doScan} disabled={scanning}
-              >{scanning ? "Scanning…" : "Scan"}</button
-            >
+            <button class="scan" on:click={doScan} disabled={scanning}>
+              {scanning ? "Scanning…" : "Scan"}
+            </button>
             {#if hasNativePicker}
               <button
                 class="choose-folder"
                 on:click={chooseFolder}
-                disabled={scanning}>Choose Folder…</button
+                disabled={scanning}
               >
+                Choose Folder…
+              </button>
             {/if}
           </div>
         </div>
@@ -382,8 +392,10 @@ Replace the flat topbar children with this structure (keeping existing handlers/
         class="clear-filter"
         title="Clear filters"
         aria-label="Clear filters"
-        on:click={() => onFilterChange({ ...DEFAULT_FILTER })}>✕</button
+        on:click={() => onFilterChange({ ...DEFAULT_FILTER })}
       >
+        ✕
+      </button>
     {/if}
   </div>
 
@@ -397,8 +409,10 @@ Replace the flat topbar children with this structure (keeping existing handlers/
     <button
       class="reveal-btn"
       on:click={revealCurrentLocation}
-      title="Reveal the current photo's location in the tree">⌖ Locate</button
+      title="Reveal the current photo's location in the tree"
     >
+      ⌖ Locate
+    </button>
     <div class="view-cell">
       <label class="zoom" title="Grid zoom (also + / - keys)">
         <span class="zoom-icon small">▦</span>
@@ -422,18 +436,18 @@ Replace the flat topbar children with this structure (keeping existing handlers/
           bind:value={burstGapMs}
           disabled={!burstEnabled}
         />
-        <span class="burst-value" class:off={!burstEnabled}
-          >{(burstGapMs / 1000).toFixed(1)}s</span
-        >
+        <span class="burst-value" class:off={!burstEnabled}>
+          {(burstGapMs / 1000).toFixed(1)}s
+        </span>
       </label>
     </div>
   </div>
 
   <span class="status" class:err={!!error}>{error || status}</span>
   {#if thumbProgress}
-    <span class="thumb-progress" class:err={thumbCounts.error > 0}
-      >{thumbProgress}</span
-    >
+    <span class="thumb-progress" class:err={thumbCounts.error > 0}>
+      {thumbProgress}
+    </span>
   {/if}
   {#if manageLibraryOpen}
     <ManageLibrary
