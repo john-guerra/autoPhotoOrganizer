@@ -72,15 +72,20 @@ describe("whenIdle actually yields (#231, architecture review M11)", () => {
     // a sweep whose only yield was `await idle()` handed control to nobody.
     // Measured before the fix: 10.9M awaits, 0 macrotasks.
     _resetInteractiveForTest();
-    let timerFired = false;
-    setTimeout(() => {
-      timerFired = true;
-    }, 0);
+    //
+    // The probe is a `setImmediate`, not a `setTimeout(0)`: Node clamps that
+    // to 1ms, and a fast machine gets through 50 yields in less, so the timer
+    // version failed on correct code (#383). Immediates run in FIFO order, so
+    // this one is guaranteed to run before any that `whenIdle` queues.
+    let macrotaskRan = false;
+    setImmediate(() => {
+      macrotaskRan = true;
+    });
 
     // A tight loop of the kind a sweep runs. If `whenIdle` only yields a
-    // microtask, the timer above cannot possibly fire before this finishes.
+    // microtask, the probe above cannot possibly run before this finishes.
     for (let i = 0; i < 50; i++) await whenIdle();
 
-    expect(timerFired).toBe(true);
+    expect(macrotaskRan).toBe(true);
   });
 });
