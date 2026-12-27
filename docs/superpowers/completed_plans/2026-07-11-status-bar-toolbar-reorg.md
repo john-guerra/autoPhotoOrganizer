@@ -82,9 +82,9 @@ Create the footer and move the read-only text block out of the topbar. The right
     >
       <span>{libraryTotal.toLocaleString()} <em>library</em></span>
       <span>{showingCount.toLocaleString()} <em>showing</em></span>
-      <span class:has-sel={selectedCount > 0}
-        >{selectedCount.toLocaleString()} <em>selected</em></span
-      >
+      <span class:has-sel={selectedCount > 0}>
+        {selectedCount.toLocaleString()} <em>selected</em>
+      </span>
     </div>
     {#if error || status}
       <span class="status" class:err={!!error}>{error || status}</span>
@@ -196,9 +196,9 @@ Delete these lines from the `<header class="topbar">` (~L2801-2810):
 >
   <span>{libraryTotal.toLocaleString()} <em>library</em></span>
   <span>{showingCount.toLocaleString()} <em>showing</em></span>
-  <span class:has-sel={selectedCount > 0}
-    >{selectedCount.toLocaleString()} <em>selected</em></span
-  >
+  <span class:has-sel={selectedCount > 0}>
+    {selectedCount.toLocaleString()} <em>selected</em>
+  </span>
 </div>
 ```
 
@@ -304,9 +304,9 @@ Replace `<div class="sb-right"></div>` with:
       bind:value={burstGapMs}
       disabled={!burstEnabled}
     />
-    <span class="burst-value" class:off={!burstEnabled}
-      >{(burstGapMs / 1000).toFixed(1)}s</span
-    >
+    <span class="burst-value" class:off={!burstEnabled}>
+      {(burstGapMs / 1000).toFixed(1)}s
+    </span>
   </label>
   <div class="sort-control" title="Sort photos">
     <select

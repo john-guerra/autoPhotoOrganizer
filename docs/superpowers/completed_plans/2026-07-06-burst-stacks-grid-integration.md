@@ -684,9 +684,9 @@ Add the new badge/marker markup inside the `<button>`, after the existing rating
   <span class="stack-badge">×{stackCount}</span>
 {/if}
 {#if inExpandedStack}
-  <span class="stack-marker" title="Part of a burst — press Escape to collapse"
-    >⚏</span
-  >
+  <span class="stack-marker" title="Part of a burst — press Escape to collapse">
+    ⚏
+  </span>
 {/if}
 ```
 

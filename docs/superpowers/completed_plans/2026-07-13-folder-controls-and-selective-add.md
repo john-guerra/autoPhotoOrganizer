@@ -510,8 +510,10 @@ Replace `ui/src/lib/SourceControls.svelte` entirely:
           class="popover-close"
           title="Close"
           aria-label="Close add folder"
-          on:click={() => (addFolderOpen = false)}>✕</button
+          on:click={() => (addFolderOpen = false)}
         >
+          ✕
+        </button>
         {#if hasNativePicker}
           <button
             class="choose-folder primary"
@@ -1542,21 +1544,21 @@ Insert after the "Include subfolders" label:
               checked={subdirSelection.has(d.path)}
               on:change={() => dispatch("toggledir", { path: d.path })}
             />
-            <span class="name"
-              >{d.relPath.split("/").pop() || "(this folder)"}</span
-            >
+            <span class="name">
+              {d.relPath.split("/").pop() || "(this folder)"}
+            </span>
             <span class="count">{d.mediaCount.toLocaleString()}</span>
           </label>
         </li>
       {/each}
     </ul>
     <div class="subdir-actions">
-      <button class="link" on:click={() => dispatch("selectalldirs")}
-        >All</button
-      >
-      <button class="link" on:click={() => dispatch("selectnodirs")}
-        >None</button
-      >
+      <button class="link" on:click={() => dispatch("selectalldirs")}>
+        All
+      </button>
+      <button class="link" on:click={() => dispatch("selectnodirs")}>
+        None
+      </button>
     </div>
   {/if}
 {/if}

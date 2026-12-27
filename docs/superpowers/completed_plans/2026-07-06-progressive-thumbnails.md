@@ -729,8 +729,10 @@ Change the existing retry block from:
   <button
     class="thumb-retry"
     title="Failed to load — click to retry"
-    on:click|stopPropagation={retry}>⟳ Retry</button
+    on:click|stopPropagation={retry}
   >
+    ⟳ Retry
+  </button>
 {/if}
 ```
 
@@ -741,8 +743,10 @@ to:
   <button
     class="thumb-retry"
     title="Failed to load — click to retry"
-    on:click|stopPropagation={retry}>⟳ Retry</button
+    on:click|stopPropagation={retry}
   >
+    ⟳ Retry
+  </button>
 {/if}
 ```
 

@@ -31,8 +31,10 @@
         onclick={(e) => {
           e.stopPropagation();
           set(n);
-        }}>★</button
+        }}
       >
+        ★
+      </button>
     {/each}
   </span>
 {:else if full}

@@ -139,9 +139,9 @@
   <section class="field">
     <span class="lbl">Split gap</span>
     <div class="gap-row">
-      <button class:active={gapMode === "fixed"} onclick={useFixed}
-        >Fixed</button
-      >
+      <button class:active={gapMode === "fixed"} onclick={useFixed}>
+        Fixed
+      </button>
       <input
         class="gap-input"
         bind:value={gapInput}
@@ -153,8 +153,10 @@
       <button
         class:active={gapMode === "auto"}
         onclick={useAuto}
-        title="mean + k·stddev of gaps">Auto</button
+        title="mean + k·stddev of gaps"
       >
+        Auto
+      </button>
     </div>
     <p class="hint">
       {gapMode === "auto"
@@ -200,8 +202,10 @@
         <button
           class="token"
           title={`${desc} — e.g. ${ex}`}
-          onclick={() => insertToken(tok)}>{tok}</button
+          onclick={() => insertToken(tok)}
         >
+          {tok}
+        </button>
       {/each}
     </div>
     <p class="preview">

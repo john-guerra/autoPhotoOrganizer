@@ -123,8 +123,9 @@
           }}
         >
           Review missing files…
-          {#if missingCount > 0}<span class="mr-badge">{missingCount}</span
-            >{/if}
+          {#if missingCount > 0}<span class="mr-badge">
+              {missingCount}
+            </span>{/if}
         </button>
       </div>
     {/if}
@@ -135,8 +136,10 @@
           class="popover-close"
           title="Close"
           aria-label="Close add folder"
-          onclick={() => (addFolderOpen = false)}>✕</button
+          onclick={() => (addFolderOpen = false)}
         >
+          ✕
+        </button>
         {#if hasNativePicker}
           <button
             class="choose-folder primary"
@@ -205,21 +208,21 @@
                       indeterminate={state === "some"}
                       onchange={() => ontoggledir?.({ path: d.path })}
                     />
-                    <span class="name"
-                      >{d.relPath.split("/").pop() || "(this folder)"}</span
-                    >
+                    <span class="name">
+                      {d.relPath.split("/").pop() || "(this folder)"}
+                    </span>
                     <span class="count">{d.mediaCount.toLocaleString()}</span>
                   </label>
                 </li>
               {/each}
             </ul>
             <div class="subdir-actions">
-              <button class="link" onclick={() => onselectalldirs?.()}
-                >All</button
-              >
-              <button class="link" onclick={() => onselectnodirs?.()}
-                >None</button
-              >
+              <button class="link" onclick={() => onselectalldirs?.()}>
+                All
+              </button>
+              <button class="link" onclick={() => onselectnodirs?.()}>
+                None
+              </button>
             </div>
           {/if}
         {/if}

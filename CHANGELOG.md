@@ -6,6 +6,12 @@ minor (second) number is bumped only when a new package is generated, and the
 `-alpha` suffix stays until a stable release is cut. Entries are short and
 user-facing — what you can now do, not how it's built.
 
+## 2.21.9
+
+- No change to how the app looks or behaves. The last held-back development
+  tool is now current too, so automated dependency updates stop re-proposing
+  it every week (#338).
+
 ## 2.21.8
 
 - **Every dependency is current again, and the security check that had been

@@ -6996,9 +6996,9 @@
                 : "filters"}{activeFacetLabels.length > 1 ? "s" : ""}. Widen or
               clear them to see photos again.
             </p>
-            <button class="empty-action" onclick={clearAllFilters}
-              >Clear filters</button
-            >
+            <button class="empty-action" onclick={clearAllFilters}>
+              Clear filters
+            </button>
           </div>
         {:else}
           <div class="empty">

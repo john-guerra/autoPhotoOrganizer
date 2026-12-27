@@ -103,8 +103,10 @@
       class="close"
       title="Dismiss"
       aria-label="Dismiss"
-      onclick={() => (dismissed = true)}>×</button
+      onclick={() => (dismissed = true)}
     >
+      ×
+    </button>
   </div>
 {/if}
 

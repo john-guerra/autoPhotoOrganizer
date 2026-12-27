@@ -90,8 +90,10 @@
       class="clear"
       title="Clear the search"
       aria-label="Clear the search"
-      onclick={clear}>×</button
+      onclick={clear}
     >
+      ×
+    </button>
   {/if}
 </div>
 

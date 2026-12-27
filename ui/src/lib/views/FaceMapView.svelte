@@ -817,8 +817,10 @@
         onclick={async () => {
           await onundo?.(lastUndo.token);
           lastUndo = null;
-        }}>Undo</button
+        }}
       >
+        Undo
+      </button>
     </p>
   {/if}
 

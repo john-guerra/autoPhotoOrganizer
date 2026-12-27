@@ -362,10 +362,11 @@
       disabled={!jumpPath}
       onclick={() => jumpPath && onjump?.(jumpPath)}
     >
-      <span class="tree-label-text" use:hoverScroll={parts}
-        >{#each parts as part}<span class="part-{part.kind}">{part.text}</span
-          >{/each}</span
-      >
+      <span class="tree-label-text" use:hoverScroll={parts}>
+        {#each parts as part}<span class="part-{part.kind}">
+            {part.text}
+          </span>{/each}
+      </span>
     </button>
     <span class="tree-count">{node.count}</span>
     <!-- "You are here": the SAME two anchors the timeline draws, same colours.
